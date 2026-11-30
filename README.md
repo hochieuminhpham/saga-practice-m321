@@ -6,7 +6,7 @@ Ihr Auftrag:
 
 Implementieren Sie im Inventory-Service (InventoryController.java) den Kompensations-Endpoint POST /inventory/release, der den Lagerbestand wieder erhöht.
 
-Erweitern Sie außerdem die Fehlerbehandlung im Order-Service (OrderSagaOrchestrator.java) so, dass bei einem Fehler nach erfolgreicher Reservierung automatisch /inventory/release aufgerufen wird.
+Erweitern Sie ausserdem die Fehlerbehandlung im Order-Service (OrderSagaOrchestrator.java) so, dass bei einem Fehler nach erfolgreicher Reservierung automatisch /inventory/release aufgerufen wird.
 
 Testen Sie das Verhalten auch für den Fall, dass der Payment-Service komplett ausfällt (docker stop payment-service).
 
