@@ -38,10 +38,7 @@ public class InventoryController {
         return repository.save(item);
     }
 
-    @PostMapping("/release")
-    public InventoryItem release(@RequestBody StockRequest req) {
-        InventoryItem item = getStock(req.itemId());
-        item.setStock(item.getStock() + req.quantity());
-        return repository.save(item);
-    }
+    // TODO (Aufgabe Teil 1):
+    // Implementieren Sie einen POST-Endpoint "/release", der ein StockRequest entgegennimmt,
+    // den Lagerbestand (stock) wieder um req.quantity() erhöht, speichert und zurückgibt.
 }

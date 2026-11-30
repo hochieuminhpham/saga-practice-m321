@@ -49,13 +49,10 @@ public class OrderSagaOrchestrator {
 
         } catch (Exception e) {
 
-            if (inventoryReserved) {
-                restClient.post()
-                        .uri(inventoryUrl + "/inventory/release")
-                        .body(new StockRequest(itemId, quantity))
-                        .retrieve()
-                        .toBodilessEntity();
-            }
+            // TODO (Aufgabe Teil 2):
+            // Wenn das Lager bereits reserviert wurde (inventoryReserved == true),
+            // rufen Sie den neuen Endpoint "/inventory/release" im Inventory-Service auf,
+            // um die reservierte Menge wieder freizugeben (Kompensation).
 
             order.setStatus("CANCELLED");
             return orderRepository.save(order);
