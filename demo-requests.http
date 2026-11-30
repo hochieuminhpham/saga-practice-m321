@@ -1,0 +1,28 @@
+### 1. Check initial stock (should be 10)
+GET http://localhost:8082/inventory/item-1
+
+### 2. HAPPY PATH: Order for 200 CHF (succeeds -> stock becomes 9, status COMPLETED)
+POST http://localhost:8081/orders
+Content-Type: application/json
+
+{
+  "itemId": "item-1",
+  "quantity": 1,
+  "amount": 200.0
+}
+
+### 3. FAILURE + COMPENSATION: Order for 5000 CHF (payment fails -> stock rolls back to 9, status CANCELLED)
+POST http://localhost:8081/orders
+Content-Type: application/json
+
+{
+  "itemId": "item-1",
+  "quantity": 2,
+  "amount": 5000.0
+}
+
+### 4. Verify stock was restored (should still be 9!)
+GET http://localhost:8082/inventory/item-1
+
+### 5. View all orders
+GET http://localhost:8081/orders
