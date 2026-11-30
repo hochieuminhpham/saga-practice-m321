@@ -16,4 +16,4 @@ GET http://localhost:8082/inventory/item-1 liefert stock: 10.
 
 - POST http://localhost:8081/orders mit {„itemId”: „item-1”, „quantity”: 2, „amount”: 5000.0} liefert den Status „CANCELLED”.
 
-Anschließend liefert GET http://localhost:8082/inventory/item-1 wieder exakt stock: 10 (und nicht 8).
+Anschliessend liefert GET http://localhost:8082/inventory/item-1 wieder exakt stock: 10 (und nicht 8).
